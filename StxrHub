@@ -1,0 +1,98 @@
+if game.PlaceId == 10179538382 then
+    -- Create Rayfield UI
+    local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+    local Window = Rayfield:CreateWindow({
+        Name = "💊 South Bronx The Trenches Script 💊",
+        Icon = 0, -- No icon for the topbar
+        LoadingTitle = "Koabath...",
+        LoadingSubtitle = "By Monte",
+        ShowText = "Rayfield", -- For mobile users to unhide Rayfield
+        Theme = "Default", -- Default theme
+        ToggleUIKeybind = "K", -- Keybind to toggle UI visibility
+        DisableRayfieldPrompts = false,
+        DisableBuildWarnings = false, -- Prevents Rayfield from warning version mismatch
+        ConfigurationSaving = {
+            Enabled = true,
+            FolderName = nil, -- Custom folder for your hub/game
+            FileName = "StarterHub"
+        },
+        Discord = {
+            Enabled = false, -- Disable Discord prompts
+            Invite = "noinvitelink", -- Discord invite code
+            RememberJoins = true
+        },
+        KeySystem = false, -- No key system for this script
+        KeySettings = {
+            Title = "South Bronx | Key",
+            Subtitle = "Link In discord Server",
+            Note = "No method of obtaining the key is provided",
+            FileName = "Key",
+            SaveKey = true,
+            GrabKeyFromSite = false,
+            Key = {"Hello"} -- Placeholder key
+        }
+    })
+
+    -- Create the main tab for the GUI
+    local MainTab = Window:CreateTab("⚔️ Combat", nil)
+    local MainSection = MainTab:CreateSection("Main")
+
+    -- Show a notification when the script is executed
+    Rayfield:Notify({
+        Title = "Script Executed",
+        Content = "Made by Monte | Script for South Bronx The Trenches",
+        Duration = 5,  -- Duration of the notification
+        Image = nil
+    })
+
+    -- Function to create buttons dynamically
+    local function createButton(name, position, callback)
+        local Button = Instance.new("TextButton")
+        Button.Size = UDim2.new(1, 0, 0, 50)
+        Button.Position = position
+        Button.Text = name
+        Button.TextColor3 = Color3.fromRGB(255, 255, 255)
+        Button.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+        Button.Font = Enum.Font.SourceSans
+        Button.TextSize = 24
+        Button.Parent = Window:WaitForChild("Frame")
+
+        Button.MouseButton1Click:Connect(callback)
+    end
+
+    -- Add "ESP" button
+    createButton("ESP", UDim2.new(0, 0, 0, 60), function()
+        print("ESP Activated!")  -- Placeholder for ESP functionality
+    end)
+
+    -- Add "Aimbot" button
+    createButton("Aimbot", UDim2.new(0, 0, 0, 120), function()
+        print("Aimbot Feature Coming Soon!")  -- Placeholder for Aimbot functionality
+    end)
+
+    -- Add "Teleport" button
+    createButton("Teleport to Safe Zone", UDim2.new(0, 0, 0, 180), function()
+        local safeZonePosition = Vector3.new(100, 50, 200)  -- Example coordinates
+        game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(safeZonePosition)
+        print("Teleported to Safe Zone!")
+    end)
+
+    -- Add "Close UI" button
+    createButton("Close UI", UDim2.new(0, 0, 0, 240), function()
+        Window:Destroy()  -- Close the entire UI when pressed
+    end)
+
+    -- Credits section at the bottom of the window
+    local CreditsLabel = Instance.new("TextLabel")
+    CreditsLabel.Text = "Made by Monte | Script for South Bronx The Trenches"
+    CreditsLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    CreditsLabel.Size = UDim2.new(1, 0, 0, 50)
+    CreditsLabel.Position = UDim2.new(0, 0, 1, -50)  -- Positioned at the bottom
+    CreditsLabel.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    CreditsLabel.Font = Enum.Font.SourceSans
+    CreditsLabel.TextSize = 18
+    CreditsLabel.Parent = Window:WaitForChild("Frame")
+
+    -- End of the script
+end
